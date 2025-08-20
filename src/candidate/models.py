@@ -1,21 +1,18 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional
+from uuid import UUID
+from datetime import datetime
 
-class CandidateBase(BaseModel):
-    name: str
+class CandidateResponse(BaseModel):
+    id: str
     email: EmailStr
-    phone: Optional[str] = None
+    flags: list[dict] | None = None
 
-class CandidateCreate(CandidateBase):
-    pass
+class CandidateCreate(BaseModel):
+    email: EmailStr
+    password: str
+    flags: list[dict] | None = None
 
 class CandidateUpdate(BaseModel):
-    name: Optional[str] = None
-    email: Optional[EmailStr] = None
-    phone: Optional[str] = None
-
-class CandidateOut(CandidateBase):
-    id: int
-
-    class Config:
-        from_attributes = True
+    email: str | None = None
+    password: str | None = None
+    flags: list[dict] | None = None
